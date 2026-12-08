@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dandy's World Fan Kit</title>
+  <meta name="description" content="Fan kit no oficial de Dandy's World: renders, iconos, skins y más, cargados en vivo desde la Dandy's World Wiki, con descargas por calidad y ZIP por sección o personaje.">
+  <meta name="theme-color" content="#1a1226">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6fb5'/%3E%3Cpath d='M32 10l5.5 14.5L52 32l-14.5 5.5L32 54l-5.5-16.5L12 32l14.5-7.5z' fill='%23fff6c7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#assets">Saltar a los recursos</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 6l6.8 17.6L56 32l-17.2 8.4L32 58l-6.8-17.6L8 32l17.2-8.4z"/></svg>
+      </span>
+      <span class="brand-text">Dandy's World <em>Fan Kit</em></span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#characters">Personajes</a>
+      <a href="#assets">Recursos</a>
+      <a href="#about">Acerca de</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-soft btn-sm" href="https://dandys-world-robloxhorror.fandom.com" target="_blank" rel="noopener">Wiki ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="eyebrow">Fan kit no oficial</p>
+      <h1>Todos los assets de Dandy's World,<br><span class="grad">listos para descargar.</span></h1>
+      <p class="lead">Renders, iconos, skins, trinkets y más, leídos en vivo desde la Dandy's World Wiki. Elige calidad, descarga uno o llévate secciones enteras en ZIP.</p>
+
+      <label class="search" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar: Poppy render, Twisted Vee, Valve…" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Twisted del día</span>
+          <button id="statTotd" class="stat-value stat-link" type="button" disabled>…</button>
+        </div>
+        <div class="stat"><span class="stat-label">Toons jugables</span><span id="statToons" class="stat-value">…</span></div>
+        <div class="stat"><span class="stat-label">Twisteds</span><span id="statTwisteds" class="stat-value">…</span></div>
+        <div class="stat"><span class="stat-label">Imágenes indexadas</span><span id="statFiles" class="stat-value">…</span></div>
+      </div>
+    </section>
+
+    <section id="characters" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Personajes</h2>
+          <p class="muted">Elige un personaje para ver y descargar todo lo suyo.</p>
+        </div>
+        <div class="seg" id="variantSeg" role="group" aria-label="Variante">
+          <button type="button" data-variant="all" aria-pressed="true">Ambos</button>
+          <button type="button" data-variant="toon" aria-pressed="false">Toon</button>
+          <button type="button" data-variant="twisted" aria-pressed="false">Twisted</button>
+        </div>
+      </div>
+      <div id="charStrip" class="char-strip"></div>
+    </section>
+
+    <section id="assets" class="panel">
+      <div class="toolbar">
+        <div class="filters">
+          <details class="dd" data-filter="type">
+            <summary>Tipo de asset <span class="dd-badge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="dd-panel"><div class="dd-list"></div><button class="dd-clear" type="button">Limpiar</button></div>
+          </details>
+          <details class="dd" data-filter="rarity">
+            <summary>Rareza <span class="dd-badge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="dd-panel"><div class="dd-list"></div><button class="dd-clear" type="button">Limpiar</button></div>
+          </details>
+          <details class="dd" data-filter="format">
+            <summary>Formato <span class="dd-badge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="dd-panel"><div class="dd-list"></div><button class="dd-clear" type="button">Limpiar</button></div>
+          </details>
+          <details class="dd dd-wide" data-filter="category">
+            <summary>Categoría wiki <span class="dd-badge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="dd-panel">
+              <input class="dd-search" type="search" placeholder="Filtrar categorías…" aria-label="Filtrar categorías">
+              <div class="dd-list"></div>
+              <button class="dd-clear" type="button">Limpiar</button>
+            </div>
+          </details>
+          <button id="clearFilters" class="btn btn-ghost btn-sm" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Borrar filtros
+          </button>
+        </div>
+        <div class="view-controls">
+          <span id="resultCount" class="muted"></span>
+          <div class="seg seg-sm" id="groupSeg" role="group" aria-label="Agrupar">
+            <button type="button" data-group="type" aria-pressed="true">Por tipo</button>
+            <button type="button" data-group="flat" aria-pressed="false">Todo junto</button>
+          </div>
+          <label class="select">
+            <span class="visually-hidden">Ordenar</span>
+            <select id="sortSelect">
+              <option value="name">Nombre A–Z</option>
+              <option value="newest">Más recientes</option>
+              <option value="resolution">Mayor resolución</option>
+              <option value="size">Mayor peso</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="focus" class="focus" hidden></div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+
+    <section id="about" class="panel about">
+      <h2>Acerca de este fan kit</h2>
+      <div class="about-grid">
+        <div>
+          <h3>De dónde salen las imágenes</h3>
+          <p>Todo se lee en vivo desde la API pública de la Dandy's World Wiki (Fandom). Nada se aloja aquí: este sitio solo indexa, clasifica y descarga los archivos tal como están en la wiki.</p>
+        </div>
+        <div>
+          <h3>Cómo se clasifican</h3>
+          <p>El personaje y el tipo de asset se deducen del nombre del archivo y sus categorías en la wiki. Si algo cae en «Otros» o «General», es porque su nombre no sigue la convención habitual.</p>
+        </div>
+        <div>
+          <h3>Índice local</h3>
+          <p id="cacheInfo" class="muted">Cargando…</p>
+          <button id="refreshIndex" class="btn btn-soft btn-sm" type="button">Actualizar desde la wiki</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto de fans, no oficial. No está afiliado a BlushCrunch Studio, Roblox ni Fandom. Los personajes y las imágenes pertenecen a sus respectivos autores; respeta sus condiciones al reutilizarlas.</p>
+    <p class="muted">© <span id="year"></span> · Datos: <a href="https://dandys-world-robloxhorror.fandom.com" target="_blank" rel="noopener">Dandy's World Wiki</a></p>
+  </footer>
+
+  <div id="actionBar" class="actionbar" hidden>
+    <div class="ab-left">
+      <span id="selCount">Nada seleccionado</span>
+      <button id="clearSelection" class="btn btn-ghost btn-sm" type="button" hidden>Limpiar</button>
+    </div>
+    <div class="ab-right">
+      <label class="select select-sm">
+        <span class="ab-label">Calidad ZIP</span>
+        <select id="zipQuality">
+          <option value="0">Original</option>
+          <option value="2048">2048 px</option>
+          <option value="1024">1024 px</option>
+          <option value="512">512 px</option>
+          <option value="256">256 px</option>
+        </select>
+      </label>
+      <button id="dlFiltered" class="btn btn-soft btn-sm" type="button">Descargar filtrados</button>
+      <button id="dlSelected" class="btn btn-primary btn-sm" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg> Descargar selección
+      </button>
+    </div>
+  </div>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="vTitle">
+    <div class="viewer-stage">
+      <button id="vClose" class="round-btn v-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div id="vCanvas" class="v-canvas checker" data-bg="checker"><img id="vImg" alt=""></div>
+      <div class="v-tools">
+        <div class="seg seg-sm seg-dark" id="vZoom" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="fit" aria-pressed="true">Ajustar</button>
+          <button type="button" data-zoom="1" aria-pressed="false">100%</button>
+          <button type="button" data-zoom="2" aria-pressed="false">200%</button>
+        </div>
+        <div class="v-nav">
+          <button id="vPrev" class="round-btn" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="vCount">0 / 0</span>
+          <button id="vNext" class="round-btn" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="seg seg-sm seg-dark" id="vBg" role="group" aria-label="Fondo">
+          <button type="button" data-bg="checker" aria-pressed="true" title="Cuadrícula">▦</button>
+          <button type="button" data-bg="dark" aria-pressed="false" title="Oscuro">●</button>
+          <button type="button" data-bg="light" aria-pressed="false" title="Claro">○</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="viewer-side">
+      <div class="v-actions">
+        <button id="vCopy" class="btn btn-ghost btn-sm" type="button">Copiar enlace</button>
+        <button id="vSelect" class="btn btn-ghost btn-sm" type="button">Seleccionar</button>
+        <button id="vBest" class="btn btn-primary btn-sm" type="button">Descargar original</button>
+      </div>
+      <p id="vEyebrow" class="eyebrow"></p>
+      <h2 id="vTitle"></h2>
+      <div id="vChips" class="chips"></div>
+
+      <section class="v-block">
+        <h3>Descargas</h3>
+        <label class="select select-sm v-format">
+          <span>Formato</span>
+          <select id="vFormat">
+            <option value="original">Original</option>
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="webp">WEBP</option>
+          </select>
+        </label>
+        <div id="vQualities" class="q-list"></div>
+      </section>
+
+      <section class="v-block">
+        <h3>Información del archivo</h3>
+        <dl id="vInfo" class="info-grid"></dl>
+      </section>
+
+      <section class="v-block">
+        <h3>Clasificación</h3>
+        <dl id="vMeta" class="info-grid"></dl>
+      </section>
+
+      <section class="v-block">
+        <h3>Categorías de la wiki</h3>
+        <div id="vCats" class="tags"></div>
+      </section>
+
+      <div class="v-links">
+        <a id="vWiki" class="btn btn-soft btn-sm" href="#" target="_blank" rel="noopener">Ver en la wiki ↗</a>
+        <button id="vCopyUrl" class="btn btn-ghost btn-sm" type="button">Copiar URL de la imagen</button>
+      </div>
+    </aside>
+  </dialog>
+
+  <dialog id="progressDialog" class="progress-dialog">
+    <h3 id="progTitle">Preparando…</h3>
+    <div class="progress"><div id="progBar" class="progress-bar"></div></div>
+    <p id="progText" class="muted">…</p>
+    <button id="progCancel" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
