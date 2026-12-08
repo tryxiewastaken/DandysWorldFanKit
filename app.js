@@ -536,7 +536,7 @@
       onclick: () => selectCharacter(state.filters.character === c.name ? null : c.name)
     },
       h('span', { class: `char-avatar checker rarity-ring-${(c.rarity || 'none').toLowerCase()}` },
-        c.avatar ? h('img', { src: Core.scaledUrl(c.avatar.url, C.avatarWidth), alt: '', loading: 'lazy', decoding: 'async' }) : h('span', { class: 'char-initial', text: c.name[0] })),
+        c.avatar ? h('img', { referrerpolicy: 'no-referrer', src: Core.scaledUrl(c.avatar.url, C.avatarWidth), alt: '', loading: 'lazy', decoding: 'async' }) : h('span', { class: 'char-initial', text: c.name[0] })),
       h('span', { class: 'char-name', text: c.name }),
       h('span', { class: 'char-count', text: c.total }))));
     renderCharacterSelection();
@@ -569,7 +569,7 @@
     box.hidden = false;
     box.replaceChildren(
       h('div', { class: `focus-avatar checker rarity-ring-${(c && c.rarity || 'none').toLowerCase()}` },
-        c && c.avatar ? h('img', { src: Core.scaledUrl(c.avatar.url, 240), alt: '' }) : null),
+        c && c.avatar ? h('img', { referrerpolicy: 'no-referrer', src: Core.scaledUrl(c.avatar.url, 240), alt: '' }) : null),
       h('div', { class: 'focus-text' },
         h('p', { class: 'eyebrow', text: c && c.rarity ? `Rareza ${c.rarity}` : 'Personaje' }),
         h('h2', { text: label }),
@@ -642,7 +642,7 @@
     const sel = state.selected.has(f.id);
     return h('article', { class: `card${sel ? ' selected' : ''}`, dataset: { id: f.id } },
       h('button', { class: 'card-media checker', type: 'button', dataset: { action: 'open' }, 'aria-label': `Ver ${f.base}` },
-        h('img', { src: Core.scaledUrl(f.url, Math.min(C.thumbWidth, f.width || C.thumbWidth)), alt: f.base, loading: 'lazy', decoding: 'async', width: f.width || null, height: f.height || null })),
+        h('img', { referrerpolicy: 'no-referrer', src: Core.scaledUrl(f.url, Math.min(C.thumbWidth, f.width || C.thumbWidth)), alt: f.base, loading: 'lazy', decoding: 'async', width: f.width || null, height: f.height || null })),
       h('label', { class: 'card-check', title: 'Seleccionar' },
         h('input', { type: 'checkbox', checked: sel, dataset: { action: 'select' }, 'aria-label': `Seleccionar ${f.base}` }),
         h('span', { class: 'check-ui', 'aria-hidden': 'true' })),
@@ -690,7 +690,7 @@
     let lastErr = null;
     for (const url of [...new Set(candidates)]) {
       try {
-        const res = await fetch(url, { signal, mode: 'cors', credentials: 'omit' });
+        const res = await fetch(url, { signal, mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const blob = await res.blob();
         if (!blob.size) throw new Error('respuesta vacía');
@@ -879,6 +879,8 @@
     img.alt = f.base;
     img.src = Core.scaledUrl(f.url, Math.min(C.thumbWidth, f.width || C.thumbWidth));
     const full = new Image();
+    full.referrerPolicy = 'no-referrer';
+    img.referrerPolicy = 'no-referrer';
     const target = f.ext === 'gif' || !f.width || f.width <= C.viewerWidth ? f.url : Core.scaledUrl(f.url, C.viewerWidth);
     full.onload = () => { if (state.viewer.list[state.viewer.index] === f) { img.src = target; stage.classList.remove('loading'); applyZoom(); } };
     full.onerror = () => stage.classList.remove('loading');
